@@ -1,4 +1,5 @@
-﻿import CrudPanel from './CrudPanel.jsx';
+﻿import EvidencePanel from './EvidencePanel.jsx';
+import CrudPanel from './CrudPanel.jsx';
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -269,8 +270,15 @@ function App() {
   }
 
   return (
-    <main style={{ maxWidth: 720, margin: '40px auto', padding: 24, fontFamily: 'system-ui' }}>
-      <h1>산업안전 AI — 강사용 PoC</h1>
+    <main style={{
+      maxWidth: 720,
+      margin: '40px auto',
+      padding: 24,
+      fontFamily: 'system-ui',
+      background: '#f5f3ff',
+      borderRadius: 16
+    }}>
+      <h1 style={{ color: '#6d28d9' }}>kixxuya의 산업안전 RAG</h1>
       <p>교육용 파일럿 · 현장 안전 판단을 대체하지 않습니다.</p>
       <form onSubmit={ask}>
         <textarea required maxLength={1000} value={question} onChange={(e) => setQuestion(e.target.value)} style={{ width: '100%' }} />
@@ -297,6 +305,7 @@ function App() {
               ))}
             </p>
           )}
+          {result.ok && result.kind === 'json' && (<EvidencePanel sources={result.body?.sources} mode={result.body?.mode}/>)}
           {result.body !== null && <pre id="body" style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(result.body, null, 2)}</pre>}
         </section>
       )}
